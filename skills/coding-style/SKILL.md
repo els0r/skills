@@ -34,5 +34,5 @@ description: >
 ## Before Writing Code
 
 - Read the existing structure first. Don't guess at layout, conventions, or naming patterns.
-- State the approach before implementing. Plan, then execute.
-- If multiple approaches exist, present trade-offs. Don't pick silently.
+- State the approach before implementing.
+- If approaches differ in something the user would care about (behavior, a public interface, cost, a new dependency), present the trade-offs. Otherwise pick one and say which.

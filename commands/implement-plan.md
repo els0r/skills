@@ -12,15 +12,14 @@ Implement an approved technical plan from `thoughts/shared/plans/` phase by phas
 
 ## Your Task
 
-Implement: **$input**
+Implement: **$ARGUMENTS**
 
 ## Getting Started
 
 1. **Read the plan completely** and check for any existing checkmarks (`- [x]`)
 2. **Read all files mentioned** in the plan
 3. **Read files fully** - never partially, you need complete context
-4. **Think deeply** about how the pieces fit together
-5. **Start implementing** if you understand what needs to be done
+4. **Start implementing** if you understand what needs to be done
 
 If no plan path provided, ask for one.
 
@@ -81,15 +80,10 @@ How should I proceed?
 2. **Consider if the codebase has evolved** since the plan was written
 3. **Present the mismatch clearly** and ask for guidance
 
-**If sub-agents are available**, delegate debugging:
-
-Run the **codebase-analyzer** agent:
+Use the **codebase-analyzer** skill:
 > "Analyze how [component] works and why [issue] might be happening. Return file:line references."
 
-Run the **pattern-finder** agent:
-> "Find how similar issues were solved elsewhere in the codebase."
-
-**If sub-agents are not available**, investigate directly using search tools.
+Search the codebase for how similar issues were solved elsewhere.
 
 ## Resuming Work
 

@@ -40,7 +40,7 @@ A pack of [Claude Code](https://docs.claude.com/claude-code) skills and slash co
 |---|---|---|
 | [analyze-pprof](commands/analyze-pprof.md) | golang, performance | Document what a Go pprof profile shows; no fixes proposed. |
 | [create-plan](commands/create-plan.md) | planning, process | Interactive, iterative implementation plan creation. |
-| [design-prompt](commands/design-prompt.md) | ai, prompt | Refine a draft prompt for Claude Opus 4.7. |
+| [design-prompt](commands/design-prompt.md) | ai, prompt | Refine a draft prompt for current Claude models. |
 | [implement-plan](commands/implement-plan.md) | planning, process | Execute an approved plan phase by phase with verification. |
 | [refactor-react](commands/refactor-react.md) | react, refactor | Refactor a Vite + Zustand app for SRP, readability, performance. |
 | [refactor-skill](commands/refactor-skill.md) | skills, refactor, meta | Restructure a skill for progressive disclosure: lean entry point, on-demand references. |

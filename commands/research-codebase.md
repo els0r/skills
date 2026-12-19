@@ -2,7 +2,6 @@
 name: research-codebase
 tags: [research]
 description: 'Research the codebase comprehensively and write findings to a structured document'
-agent: agent
 argument-hint: 'What do you want to research? (e.g., "authentication flow", "API structure")'
 ---
 
@@ -44,7 +43,7 @@ Research: **$ARGUMENTS**
    - Connect findings across different components
    - Include specific file paths and line numbers
 
-5. **Write research document** to `thoughts/shared/research/YYYY-MM-DD-description.md`:
+5. **Write research document** to the place the project documents for research. If it names none, use `thoughts/shared/research/YYYY-MM-DD-description.md`:
 
 ```markdown
 ---
@@ -82,8 +81,8 @@ last_updated: [Current date in YYYY-MM-DD format]
 ## Architecture Documentation
 [Current patterns and conventions found]
 
-## Historical Context (from thoughts/)
-[Relevant insights from thoughts/ directory, if any]
+## Historical Context
+[Relevant insights from earlier plans and research, if any]
 
 ## Open Questions
 [Areas needing further investigation]

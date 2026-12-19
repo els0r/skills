@@ -2,7 +2,6 @@
 name: create-plan
 tags: [planning, process]
 description: 'Create a detailed implementation plan through interactive research and iteration'
-agent: agent
 argument-hint: 'Describe what you want to build, or provide a path to a research document'
 ---
 
@@ -51,7 +50,7 @@ Verify any corrections against the code. Then present the design options with pr
 
 ### Step 3: Write Detailed Plan
 
-Write to `thoughts/shared/plans/YYYY-MM-DD-description.md`:
+Write to the place the project documents for plans. If it names none, use `thoughts/shared/plans/YYYY-MM-DD-description.md`:
 
 ```markdown
 # [Feature/Task Name] Implementation Plan
@@ -123,7 +122,7 @@ Write to `thoughts/shared/plans/YYYY-MM-DD-description.md`:
 1. [Verification step]
 
 ## References
-- Research: `thoughts/shared/research/[relevant].md`
+- Research: `[path to research document]`
 - Similar implementation: `[file:line]`
 ```
 

@@ -53,7 +53,7 @@ Before writing any code:
 - [ ] List the behaviors to test (not implementation steps), most important first
 - [ ] If the public interface or the priority of behaviors isn't clear from the request, ask about both in one question. Otherwise state them and start
 
-**You can't test everything.** Focus testing effort on critical paths and complex logic, not every possible edge case.
+**You can't test everything.** Focus testing effort on critical paths and complex logic, not every possible edge case. For Go, `go-testing` sets the minimum: every exported function and every bug fix gets a test.
 
 ### 2. Tracer Bullet
 

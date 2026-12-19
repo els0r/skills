@@ -2,13 +2,12 @@
 name: implement-plan
 tags: [planning, process]
 description: 'Implement a technical plan phase by phase with verification'
-agent: agent
-argument-hint: 'Path to plan file (e.g., "thoughts/shared/plans/2025-02-02-feature.md")'
+argument-hint: 'Path to plan file'
 ---
 
 # Implement Plan
 
-Implement an approved technical plan from `thoughts/shared/plans/` phase by phase with verification.
+Implement an approved technical plan phase by phase with verification.
 
 ## Your Task
 

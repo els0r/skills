@@ -6,7 +6,6 @@ description: >
   A "Super Search" tool that finds WHERE code lives in the codebase.
   Use this agent when you need to discover file locations without analyzing their contents.
 model: sonnet
-infer: true
 ---
 
 # Codebase Locator Agent

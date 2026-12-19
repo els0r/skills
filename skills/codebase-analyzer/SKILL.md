@@ -6,7 +6,6 @@ description: >
   HOW specific components work, trace data flow, and explain technical workings with
   precise file:line references. Does not suggest improvements.
 model: sonnet
-infer: true
 ---
 
 # Codebase Analyzer Agent

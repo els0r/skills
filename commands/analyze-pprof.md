@@ -219,11 +219,11 @@ State the ratio. High runtime % in CPU profiles often means GC pressure (pivot t
 [Key pprof commands used or text parsed, for reproducibility]
 ```
 
-Write the report to `thoughts/shared/research/pprof-[type]-[YYYY-MM-DD]-[brief-description].md`.
+Write the report as `pprof-[type]-[YYYY-MM-DD]-[brief-description].md` in the place the project documents for research. If it names none, use `thoughts/shared/research/`.
 
 - `type`: cpu, heap, allocs, goroutine, mutex, block
 - `brief-description`: kebab-case context from the user's question (e.g. `ingest-pipeline-oom`, `api-latency-p99`)
-- Example: `thoughts/shared/research/pprof-heap-2026-04-07-training-log-ingest.md`
+- Example: `pprof-heap-2026-04-07-training-log-ingest.md`
 
 ## Step 6: Present and Wait
 

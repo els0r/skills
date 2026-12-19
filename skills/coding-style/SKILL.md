@@ -11,7 +11,7 @@ description: >
 
 ## Structure
 
-- Never nest beyond 2 levels of indentation. Use early returns, guard clauses, `continue`, and extracted functions to flatten control flow. No exceptions. This applies to Go, bash, Python, YAML templating, TypeScript — everything.
+- Never nest control flow beyond 2 levels, in any language. Use early returns, guard clauses, `continue`, and extracted functions to flatten it. Two exceptions: the loop and closure of a table-driven test, and data formats such as YAML, where the structure sets the depth.
 - Single responsibility per function. If you need a comment to explain a block, extract it.
 - If you use comments, make them start lowercase unless they document a public SDK function
 - Group related logic. Separate unrelated logic. Whitespace is structure, not decoration.

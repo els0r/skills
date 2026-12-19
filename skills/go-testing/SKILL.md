@@ -135,7 +135,7 @@ func FuzzParseConfig(f *testing.F) {
 
 | Type | File Pattern | Notes |
 |------|-------------|-------|
-| Unit | `*_test.go` | Same package |
+| Unit | `*_test.go` | `package foo_test`; use `package foo` only to test unexported code |
 | Integration | `*_integration_test.go` | Use `//go:build integration` build tag |
 
 ```bash

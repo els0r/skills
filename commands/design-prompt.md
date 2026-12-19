@@ -1,13 +1,13 @@
 ---
-description: Refine a draft prompt for Claude Opus 4.7
+description: Refine a draft prompt for current Claude models
 tags: [ai, prompt]
 argument-hint: <paste the draft prompt>
-model: claude-opus-4-7
+model: opus
 allowed-tools: []
 ---
 
-Refine the draft prompt below for Claude Opus 4.7. Return a version
-ready to paste into Claude Code or another Opus-backed tool.
+Refine the draft prompt below for current Claude models. Return a version
+ready to paste into Claude Code or another Claude-backed tool.
 
 ## Process
 
@@ -40,8 +40,8 @@ ready to paste into Claude Code or another Opus-backed tool.
   and won't confuse them with instructions.
 - Constraints adjacent to the output spec, not scattered.
 - Examples last, varied enough to show the edges.
-- For complex tasks, invite reasoning before answering. Do not
-  prescribe the steps — Opus picks them better than you will.
+- For complex tasks, state the goal and the quality bar. Do not prescribe
+  the steps or ask for written-out reasoning.
 
 ## Output
 
@@ -57,7 +57,7 @@ ready to paste into Claude Code or another Opus-backed tool.
 - If intent is incoherent or constraints contradict, say so and ask
   for a rewrite. Do not paper over it.
 - Skip role scaffolding ("You are an expert...") unless the task
-  genuinely needs a domain lens. For Opus it is usually noise.
+  genuinely needs a domain lens. It is usually noise.
 
 <draft>
 $ARGUMENTS

@@ -2,7 +2,6 @@
 name: research-codebase
 tags: [research]
 description: 'Research the codebase comprehensively and write findings to a structured document'
-agent: agent
 argument-hint: 'What do you want to research? (e.g., "authentication flow", "API structure")'
 ---
 
@@ -12,7 +11,7 @@ Conduct comprehensive research across the codebase to answer the user's question
 
 ## Your Task
 
-Research: **$input**
+Research: **$ARGUMENTS**
 
 ## Process
 
@@ -21,24 +20,21 @@ Research: **$input**
    - Identify specific components, patterns, or concepts to investigate
    - Consider which directories, files, or architectural patterns are relevant
 
-2. **Gather information using sub-agents** (if available):
+2. **Gather information** (in a subagent when the search is wide):
 
    **For finding files:**
-   Run the **codebase-locator** agent as a subagent:
+   Use the **codebase-locator** skill:
    > "Find all files related to [topic]. Return a categorized listing organized by purpose (implementation, tests, configuration, types)."
 
    **For understanding implementation:**
-   Run the **codebase-analyzer** agent as a subagent:
+   Use the **codebase-analyzer** skill:
    > "Analyze how [component] works. Trace data flow and return file:line references. Do not suggest improvements."
 
    **For finding patterns:**
-   Run the **pattern-finder** agent as a subagent:
-   > "Find existing patterns for [pattern type]. Return concrete code examples with file:line references."
-
-   **If sub-agents are not available**, perform research directly using `search/codebase`, `search/workspace`, and `usages` tools.
+   Search for existing uses of [pattern type] and collect concrete code examples with file:line references.
 
 3. **For web research** (only if explicitly requested):
-   - Use the `fetch` tool to retrieve external documentation
+   - Retrieve external documentation with the available web tools
    - Include links with your findings
 
 4. **Synthesize findings**:
@@ -47,12 +43,12 @@ Research: **$input**
    - Connect findings across different components
    - Include specific file paths and line numbers
 
-5. **Write research document** to `thoughts/shared/research/YYYY-MM-DD-description.md`:
+5. **Write research document** to the place the project documents for research. If it names none, use `thoughts/shared/research/YYYY-MM-DD-description.md`:
 
 ```markdown
 ---
 date: [Current date and time with timezone in ISO format]
-researcher: copilot
+researcher: claude
 topic: "[Research Topic]"
 tags: [research, codebase, relevant-component-names]
 status: complete
@@ -85,8 +81,8 @@ last_updated: [Current date in YYYY-MM-DD format]
 ## Architecture Documentation
 [Current patterns and conventions found]
 
-## Historical Context (from thoughts/)
-[Relevant insights from thoughts/ directory, if any]
+## Historical Context
+[Relevant insights from earlier plans and research, if any]
 
 ## Open Questions
 [Areas needing further investigation]
@@ -96,12 +92,5 @@ last_updated: [Current date in YYYY-MM-DD format]
 
 ## Critical Behavioral Constraints
 
-- **Document what IS, not what SHOULD BE**
-- **DO NOT** suggest improvements or changes
-- **DO NOT** critique the implementation
-- **DO NOT** perform root cause analysis (unless explicitly asked)
-- **DO NOT** identify "problems" or recommend fixes
-- **ONLY** describe what exists, where it exists, and how it works
-
-You are a documentarian creating a technical map of the existing system, not a consultant evaluating it.
+Describe what exists, where it is, and how it works. The reader wants a map, not a review, so leave out critique, suggested changes and root-cause analysis unless the user asks for them.
 

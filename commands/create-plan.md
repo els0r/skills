@@ -2,7 +2,6 @@
 name: create-plan
 tags: [planning, process]
 description: 'Create a detailed implementation plan through interactive research and iteration'
-agent: agent
 argument-hint: 'Describe what you want to build, or provide a path to a research document'
 ---
 
@@ -12,7 +11,7 @@ Create a detailed implementation plan through an interactive, iterative process.
 
 ## Your Task
 
-Plan: **$input**
+Plan: **$ARGUMENTS**
 
 ## Process
 
@@ -23,18 +22,15 @@ Plan: **$input**
    - Related implementation plans
    - Any context files mentioned
 
-2. **Gather codebase context using sub-agents** (if available):
+2. **Gather codebase context** (in a subagent when the search is wide):
 
-   Run the **codebase-locator** agent as a subagent:
+   Use the **codebase-locator** skill:
    > "Find all files related to [task]. Return a categorized listing."
 
-   Run the **codebase-analyzer** agent as a subagent:
+   Use the **codebase-analyzer** skill:
    > "Analyze how the current implementation works in [area]. Return file:line references."
 
-   Run the **pattern-finder** agent as a subagent:
-   > "Find similar implementations we can model after. Return concrete examples."
-
-   **If sub-agents are not available**, perform research directly using search tools.
+   Search for similar implementations to model the change on, and note them with file:line references.
 
 3. **Present your understanding** with specific questions:
    ```
@@ -48,26 +44,13 @@ Plan: **$input**
    - [Specific technical question requiring human judgment]
    ```
 
-### Step 2: Research & Discovery
+### Step 2: Design and Outline
 
-1. **Verify any corrections** - don't just accept them, research to confirm
-2. **Present design options** with pros/cons
-3. **Get alignment** on approach before writing the plan
+Verify any corrections against the code. Then present the design options with pros/cons and the proposed phase outline together, and get approval once before writing the full plan.
 
-### Step 3: Plan Structure
+### Step 3: Write Detailed Plan
 
-1. **Propose outline** and get feedback:
-   ```
-   ## Implementation Phases:
-   1. [Phase name] - [what it accomplishes]
-   2. [Phase name] - [what it accomplishes]
-   ```
-
-2. **Get approval** on structure before writing details
-
-### Step 4: Write Detailed Plan
-
-Write to `thoughts/shared/plans/YYYY-MM-DD-description.md`:
+Write to the place the project documents for plans. If it names none, use `thoughts/shared/plans/YYYY-MM-DD-description.md`:
 
 ```markdown
 # [Feature/Task Name] Implementation Plan
@@ -139,11 +122,11 @@ Write to `thoughts/shared/plans/YYYY-MM-DD-description.md`:
 1. [Verification step]
 
 ## References
-- Research: `thoughts/shared/research/[relevant].md`
+- Research: `[path to research document]`
 - Similar implementation: `[file:line]`
 ```
 
-### Step 5: Review and Iterate
+### Step 4: Review and Iterate
 
 Present the draft and iterate based on feedback.
 

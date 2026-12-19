@@ -103,11 +103,7 @@ Don't impose Conventional Commits on a repo that doesn't use them. Don't impose 
 
 ### 4. Verify before committing
 
-Show the user:
-- The exact `git add` lines you're about to run, with the file list.
-- The full commit message (subject + body + footer).
-
-Get explicit approval. Don't commit on assumed consent.
+A request to commit covers this commit. Ask first only when it isn't clear which files belong in it (untracked or unrelated changes), or when the history is mixed (step 1). Otherwise commit, then show the user the file list and the full message.
 
 Then commit using a heredoc to preserve formatting:
 

@@ -1,7 +1,7 @@
 ---
 name: design-rubric
 tags: [design, review]
-description: Use when critiquing, reviewing, or refining visual designs, wireframes, or UI layouts — especially for small/medium SPAs. Applies a six-criterion rubric covering visual clutter, information hierarchy, spacing discipline, data-table rendering, add-flow comprehensibility, and affordance placement. Invoke when the user asks to “review”, “critique”, “audit”, or “refine” a wireframe, mockup, or existing screen, or when they ask whether a design is cluttered, balanced, or readable. Do NOT use for generating new designs from scratch — pair with a generative skill (e.g. `design-crit`, `frontend-design`) for that.
+description: Use when critiquing, reviewing, or refining visual designs, wireframes, or UI layouts — especially for small/medium SPAs. Applies a six-criterion rubric covering visual clutter, information hierarchy, spacing discipline, data-table rendering, add-flow comprehensibility, and affordance placement. Invoke when the user asks to “review”, “critique”, “audit”, or “refine” a wireframe, mockup, or existing screen, or when they ask whether a design is cluttered, balanced, or readable. Do NOT use for generating new designs from scratch.
 ---
 
 # Design Rubric
@@ -20,11 +20,9 @@ Trigger when:
 
 Do **not** trigger for:
 
-- Generating new designs from scratch (use `design-crit` or `frontend-design`).
+- Generating new designs from scratch.
 - Pure code review without visual concerns.
 - Brand / theming decisions in isolation.
-
-Interop: when used alongside `design-crit`, this skill supplies the evaluation rubric for its facet-review loops. `design-crit` generates variants; this skill grades them.
 
 ## The rubric
 

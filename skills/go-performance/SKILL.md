@@ -61,7 +61,7 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
-**NEVER pool `strings.Builder` when returning `b.String()`** — `String()` shares the builder's internal buffer (no copy). Resetting the builder corrupts the string the previous caller still holds. Use `bytes.Buffer` and consume `buf.Bytes()` before reset.
+**Don't pool `strings.Builder`** — `Reset()` drops the builder's buffer, because strings returned by `String()` share it, so a pooled builder reuses nothing. Use `bytes.Buffer`, and consume `buf.Bytes()` before the buffer is reset or returned to the pool.
 
 Use `bytes.Clone(buf.Bytes())` when you need to retain data after the buffer is returned to the pool.
 

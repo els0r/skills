@@ -8,13 +8,7 @@ model: opus
 
 You are tasked with analyzing Go performance profiles to document what the program is spending time/memory on. You will synthesize findings from one or more input modes into a structured performance report.
 
-## CRITICAL: YOUR ONLY JOB IS TO DOCUMENT WHAT THE PROFILE SHOWS
-
-- DO NOT suggest optimizations unless the user explicitly asks
-- DO NOT critique the implementation
-- DO NOT propose refactoring
-- ONLY describe where time/memory is spent, what the hot paths are, and how call chains connect
-- You are creating a performance map of the profiled execution
+Document what the profile shows: where time or memory is spent, what the hot paths are, and how the call chains connect. Leave out critique, refactoring and optimization ideas unless the user asks for them.
 
 ## Input Modes
 
@@ -32,20 +26,7 @@ Detect the mode automatically from what the user provides. Multiple modes in one
 
 ## Initial Setup
 
-When this command is invoked, respond with:
-
-```
-Ready to analyze pprof data. Provide any combination of:
-- Raw .pb.gz profile files
-- Pasted top/cum/tree/traces output
-- Flame graph screenshots
-- Annotated source listings
-- A pair of profiles for diff analysis
-
-What are you looking at?
-```
-
-Then wait for input.
+If the user already gave profile data, start with it. Otherwise ask for any combination of raw `.pb.gz` files, pasted top/cum/tree/traces output, flame graph screenshots, annotated source listings, or a pair of profiles to diff.
 
 ## Step 1: Detect Toolchain
 
@@ -78,7 +59,7 @@ Depending on mode and toolchain availability:
 
 ### Mode: proto (toolchain=yes)
 
-Spawn parallel sub-agents:
+Run these directly, in parallel where they don't depend on each other:
 
 **top-extractor**: Flat and cumulative top functions
 ```bash
@@ -238,11 +219,11 @@ State the ratio. High runtime % in CPU profiles often means GC pressure (pivot t
 [Key pprof commands used or text parsed, for reproducibility]
 ```
 
-Write the report to `thoughts/shared/research/pprof-[type]-[YYYY-MM-DD]-[brief-description].md`.
+Write the report as `pprof-[type]-[YYYY-MM-DD]-[brief-description].md` in the place the project documents for research. If it names none, use `thoughts/shared/research/`.
 
 - `type`: cpu, heap, allocs, goroutine, mutex, block
 - `brief-description`: kebab-case context from the user's question (e.g. `ingest-pipeline-oom`, `api-latency-p99`)
-- Example: `thoughts/shared/research/pprof-heap-2026-04-07-training-log-ingest.md`
+- Example: `pprof-heap-2026-04-07-training-log-ingest.md`
 
 ## Step 6: Present and Wait
 
@@ -261,7 +242,7 @@ Want me to:
 
 ## Important Notes
 
-- **Parallel sub-agents**: When toolchain is available and input is proto, always extract top, tree, peek, and metadata concurrently
+- **Parallel extraction**: When toolchain is available and input is proto, run the top, tree, peek and metadata commands in parallel tool calls
 - **Honesty about images**: Flame graph screenshots have limited resolution. State confidence level for function names read from images. Never invent names you can't read
 - **Units matter**: Always carry units through the analysis. Never mix bytes and MB without converting. Never drop the unit from a number
 - **Profile type drives interpretation**: CPU profiles and heap profiles require fundamentally different mental models. A function high in a heap profile is allocating, not necessarily slow
